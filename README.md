@@ -100,7 +100,7 @@ The Release workflow in GitHub Actions runs the tests, builds the APK signed wit
 
 The tag sets the version: `v1.1.0` becomes version name `1.1.0` and version code `10100` (major × 10000 + minor × 100 + patch). Each new tag must be higher than the last one, or Android refuses the update.
 
-The workflow reads the release key from two repository secrets: `KEYSTORE_BASE64` (the key file in base64) and `KEYSTORE_PASSWORD`. Running the workflow by hand from the Actions tab builds the APK without publishing it.
+The workflow reads the release key from two repository secrets: `KEYSTORE_BASE64` (the key file in base64) and `KEYSTORE_PASSWORD`. Running the workflow by hand from the Actions tab builds a test APK (version 0.0.1) without publishing it; it is kept for a few days as a download on the run page.
 
 ## License
 
