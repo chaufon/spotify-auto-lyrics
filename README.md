@@ -30,8 +30,9 @@ Pick one way. Obtainium is the easiest way to get updates.
 
 1. Install Obtainium from its [releases page](https://github.com/ImranR98/Obtainium/releases/latest) (pick the file that ends in `.apk`).
 2. Open Obtainium, tap **Add app**, paste `https://github.com/chaufon/spotify-auto-lyrics` and tap **Add**.
-3. Tap **Install**.
-4. Continue with [Set up](#set-up).
+3. Tap **Install**. The first time, Android asks to let Obtainium install apps: turn on **Allow from this source**, go back and tap **Install** again.
+4. If Play Protect shows "App scan recommended", tap **Scan app**, or tap **More details → Install without scanning** and confirm with your fingerprint or PIN. If the scan or the install fails, go back and tap **Install** again.
+5. Continue with [Set up](#set-up).
 
 ### Option B: download the APK
 
