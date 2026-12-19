@@ -65,7 +65,7 @@ jobs:
 
       - name: Keep the APK of a manual run
         if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: auto-lyrics-apk
           path: android/build/auto-lyrics.apk
