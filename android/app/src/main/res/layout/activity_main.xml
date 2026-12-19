@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:importantForAccessibility="no"
+                    android:src="@mipmap/ic_launcher" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:accessibilityHeading="true"
+                    android:text="@string/app_name"
+                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                    android:textColor="@color/text"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- State: is the app ready, and the on/off switch. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/status_card"
+                style="@style/AutoLyrics.Section">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/status_dot"
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/status_dot" />
+
+                        <TextView
+                            android:id="@+id/status_title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:accessibilityLiveRegion="polite"
+                            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                            android:textColor="@color/text"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/enabled_switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/switch_label"
+                            android:minHeight="48dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/status_detail"
+                        style="@style/AutoLyrics.RowBody"
+                        android:layout_marginTop="8dp"
+                        android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                    <TextView
+                        android:id="@+id/broadcast_status"
+                        style="@style/AutoLyrics.RowBody"
+                        android:layout_marginTop="12dp"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceBodySmall" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Setup: shown only while something is missing. -->
+            <LinearLayout
+                android:id="@+id/setup_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/AutoLyrics.SectionTitle"
+                    android:text="@string/section_setup" />
+
+                <com.google.android.material.card.MaterialCardView style="@style/AutoLyrics.Section">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/setup_service"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView
+                                style="@style/AutoLyrics.RowTitle"
+                                android:text="@string/setup_service_title" />
+
+                            <TextView
+                                style="@style/AutoLyrics.RowBody"
+                                android:text="@string/setup_service_body" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/open_accessibility_settings"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/open_accessibility_settings" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/open_app_info"
+                                    style="?attr/materialButtonOutlinedStyle"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:text="@string/open_app_info" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/setup_divider"
+                            style="@style/AutoLyrics.Divider" />
+
+                        <LinearLayout
+                            android:id="@+id/setup_broadcast"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView
+                                style="@style/AutoLyrics.RowTitle"
+                                android:text="@string/setup_broadcast_title" />
+
+                            <TextView
+                                style="@style/AutoLyrics.RowBody"
+                                android:text="@string/setup_broadcast_body" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/open_spotify"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:text="@string/open_spotify" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Options. -->
+            <TextView
+                style="@style/AutoLyrics.SectionTitle"
+                android:text="@string/section_when" />
+
+            <com.google.android.material.card.MaterialCardView style="@style/AutoLyrics.Section">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingTop="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/AutoLyrics.RowTitle"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:labelFor="@id/wait_slider"
+                                android:text="@string/wait_title" />
+
+                            <TextView
+                                android:id="@+id/wait_value"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFeatureSettings="tnum"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/green" />
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/AutoLyrics.RowBody"
+                            android:text="@string/wait_body" />
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/wait_slider"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="-12dp"
+                            android:layout_marginEnd="-12dp"
+                            android:contentDescription="@string/wait_title"
+                            android:stepSize="0.5"
+                            android:valueFrom="1"
+                            android:valueTo="5"
+                            app:labelBehavior="gone"
+                            app:tickVisible="false" />
+                    </LinearLayout>
+
+                    <View style="@style/AutoLyrics.Divider" />
+
+                    <LinearLayout
+                        android:id="@+id/now_playing_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="20dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="16dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/AutoLyrics.RowTitle"
+                                android:text="@string/now_playing_title" />
+
+                            <TextView
+                                style="@style/AutoLyrics.RowBody"
+                                android:text="@string/now_playing_body" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/now_playing_switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/now_playing_title" />
+                    </LinearLayout>
+
+                    <View style="@style/AutoLyrics.Divider" />
+
+                    <LinearLayout
+                        android:id="@+id/bluetooth_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="20dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="16dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/AutoLyrics.RowTitle"
+                                android:text="@string/bluetooth_title" />
+
+                            <TextView
+                                style="@style/AutoLyrics.RowBody"
+                                android:text="@string/bluetooth_body" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/bluetooth_switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/bluetooth_title" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Recent activity. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/AutoLyrics.SectionTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/section_activity" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/clear_activity"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/clear" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView style="@style/AutoLyrics.Section">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/activity_empty"
+                        style="@style/AutoLyrics.RowBody"
+                        android:layout_marginTop="0dp"
+                        android:padding="20dp"
+                        android:text="@string/activity_empty" />
+
+                    <LinearLayout
+                        android:id="@+id/activity_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,92 @@
+# Spotify Auto Lyrics
+
+An Android app that opens Spotify's full-screen lyrics by itself every time the song changes. Leave Spotify on Now Playing and the lyrics follow the music.
+
+<a href="media/demo.mp4"><img src="media/demo-poster.jpg" width="240" alt="Demo: the song changes and the lyrics open by themselves"></a>
+
+[Watch the demo (17 s)](media/demo.mp4): the song changes, Auto Lyrics scrolls Now Playing to the lyrics card and opens the full-screen lyrics.
+
+## How it works
+
+1. Spotify announces each new song to other apps on the phone ("Device broadcast status").
+2. Auto Lyrics waits a moment, finds the lyrics button on Spotify's Now Playing screen and taps it, through an Android accessibility service.
+
+It reads the lyrics button's label from Spotify's own texts, so it works in any language Spotify supports. It acts only on songs; ads and podcast episodes are ignored. Spotify updates can change their screens and stop the app from working until it gets an update.
+
+Auto Lyrics has no internet permission. Nothing leaves the phone.
+
+## What you need
+
+- An Android phone with Android 11 or newer.
+- Spotify, with **Settings → Playback → Device broadcast status** turned on.
+
+## Install
+
+Pick one way. Obtainium is the easiest way to get updates.
+
+### Option A: Obtainium (with updates)
+
+[Obtainium](https://github.com/ImranR98/Obtainium) installs apps straight from their GitHub page and tells you when a new version is out.
+
+1. Install Obtainium from its [releases page](https://github.com/ImranR98/Obtainium/releases/latest) (pick the file that ends in `.apk`).
+2. Open Obtainium, tap **Add app**, paste `https://github.com/chaufon/spotify-auto-lyrics` and tap **Add**.
+3. Tap **Install**.
+4. Continue with [Set up](#set-up).
+
+### Option B: download the APK
+
+1. On the phone, download [auto-lyrics.apk](https://github.com/chaufon/spotify-auto-lyrics/releases/latest/download/auto-lyrics.apk).
+2. Open it from the Files app or the download notification and tap **Install**. If Android asks, allow that app to install unknown apps, then go back and tap **Install**.
+3. Continue with [Set up](#set-up).
+
+For a new version, repeat both steps. Your settings stay.
+
+### If Google Play Protect blocks the install
+
+Play Protect can stop the install with "App blocked to protect your device", because the app uses an accessibility service. Turn its scan off just for the install:
+
+1. Open the Play Store, tap your profile picture → **Play Protect** → the gear icon.
+2. Turn off **Scan apps with Play Protect**.
+3. Install Auto Lyrics again.
+4. Turn **Scan apps with Play Protect** back on.
+
+## Set up
+
+1. Open **Settings → Accessibility → Auto Lyrics** and turn it on. On Android 13 and newer, Android shows "Restricted setting" the first time.
+2. If it does: open **Settings → Apps → Auto Lyrics**, tap the three-dot menu, then **Allow restricted settings**, and confirm with your fingerprint or PIN. Then repeat step 1.
+3. In Spotify, turn on **Settings → Playback → Device broadcast status**.
+4. Play a song, open Now Playing and skip to the next song. The lyrics open after about 2 seconds.
+
+The Auto Lyrics screen shows **Ready** when everything is set. If something is missing, it shows **Setup needed** with buttons that take you to the right settings page.
+
+## Use
+
+The switch at the top turns Auto Lyrics on or off. Below it, the screen shows when the last song info arrived from Spotify.
+
+Options, under **When to open**:
+
+- **Wait before opening**: 1 to 5 seconds, default 2. How long the app waits before it looks for the lyrics button, and again before it taps it. Raise it if lyrics sometimes don't open on a slow phone.
+- **When Now Playing opens**: also open lyrics when you open Now Playing, once per song. If you close the lyrics yourself, they stay closed for that song.
+- **Only with Bluetooth audio**: act only while headphones, a speaker or a car is connected over Bluetooth.
+
+**Recent activity** lists the last 50 songs with what happened: lyrics opened, no lyrics for that song, Now Playing was not open, skipped because no Bluetooth audio was connected, or error. **Clear** empties the list; **Undo** brings it back. The list stays on the phone.
+
+## Banking apps
+
+Some banking apps refuse to open while an accessibility service from outside the Play Store is on. Turn Auto Lyrics off in **Settings → Accessibility** before you open the bank app, and turn it back on afterwards. The app can stay installed.
+
+## Build from source
+
+You need JDK 17 or newer and the Android SDK. Set `ANDROID_HOME`, or put `sdk.dir=/path/to/Android/Sdk` in `android/local.properties`.
+
+```
+cd android && ./gradlew apk
+```
+
+The APK is at `android/build/auto-lyrics.apk`. It is signed with the release key named in the Gradle properties `autolyrics.keystore`, `autolyrics.keystorePassword` and `autolyrics.keyAlias`; without them, it is signed with the debug key. Install it on a phone connected over adb with `adb install android/build/auto-lyrics.apk` (Play Protect does not block adb installs).
+
+Unit tests: `cd android && ./gradlew testDebugUnitTest`.
+
+## License
+
+[MIT](LICENSE). Auto Lyrics is not affiliated with or endorsed by Spotify.

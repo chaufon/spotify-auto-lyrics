@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Lyrics</string>
+    <string name="service_description">Opens Spotify\'s full-screen lyrics when the song changes, while Now Playing is on screen.</string>
+
+    <string name="switch_label">Open lyrics automatically</string>
+    <string name="state_ready">Ready</string>
+    <string name="state_ready_detail">Lyrics open by themselves when the song changes in Now Playing.</string>
+    <string name="state_setup">Setup needed</string>
+    <string name="state_setup_detail">Finish the steps below, then play a song.</string>
+    <string name="state_off">Off</string>
+    <string name="state_off_detail">Turn on to open lyrics by themselves.</string>
+    <string name="last_broadcast">Last song info from Spotify: %1$s</string>
+
+    <string name="section_setup">Setup</string>
+    <string name="setup_service_title">Turn on the accessibility service</string>
+    <string name="setup_service_body">Auto Lyrics taps Spotify\'s lyrics button through it. If Android says \"Restricted setting\", open App info, tap the three-dot menu, then Allow restricted settings and confirm with your fingerprint or PIN.</string>
+    <string name="open_accessibility_settings">Open settings</string>
+    <string name="open_app_info">App info</string>
+    <string name="setup_broadcast_title">Turn on Spotify\'s device broadcast</string>
+    <string name="setup_broadcast_body">In Spotify, open Settings → Playback and turn on Device broadcast status. Then play a song.</string>
+    <string name="open_spotify">Open Spotify</string>
+
+    <string name="section_when">When to open</string>
+    <string name="wait_title">Wait before opening</string>
+    <string name="wait_body">Gives Spotify time to load the new song\'s lyrics.</string>
+    <string name="wait_value">%1$.1f s</string>
+    <string name="now_playing_title">When Now Playing opens</string>
+    <string name="now_playing_body">Also open lyrics when you open Now Playing. Once per song.</string>
+    <string name="bluetooth_title">Only with Bluetooth audio</string>
+    <string name="bluetooth_body">Act only while headphones, a speaker or a car is connected.</string>
+
+    <string name="section_activity">Recent activity</string>
+    <string name="clear">Clear</string>
+    <string name="activity_empty">No songs yet. Play a song with Now Playing open and it shows up here.</string>
+    <string name="activity_cleared">Recent activity cleared</string>
+    <string name="undo">Undo</string>
+    <string name="unknown_track">Unknown song</string>
+    <string name="result_opened">Lyrics opened</string>
+    <string name="result_no_lyrics">No lyrics button found</string>
+    <string name="result_not_in_front">Now Playing was not open</string>
+    <string name="result_no_bluetooth">Skipped: no Bluetooth audio</string>
+    <string name="result_error">Error</string>
+</resources>
