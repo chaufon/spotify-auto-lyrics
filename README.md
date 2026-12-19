@@ -87,6 +87,21 @@ The APK is at `android/build/auto-lyrics.apk`. It is signed with the release key
 
 Unit tests: `cd android && ./gradlew testDebugUnitTest`.
 
+## Release a new version
+
+Push a version tag:
+
+```
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+The Release workflow in GitHub Actions runs the tests, builds the APK signed with the release key, and publishes it as a GitHub Release with notes made from the commits. Obtainium and the download link above pick it up from there.
+
+The tag sets the version: `v1.1.0` becomes version name `1.1.0` and version code `10100` (major × 10000 + minor × 100 + patch). Each new tag must be higher than the last one, or Android refuses the update.
+
+The workflow reads the release key from two repository secrets: `KEYSTORE_BASE64` (the key file in base64) and `KEYSTORE_PASSWORD`. Running the workflow by hand from the Actions tab builds the APK without publishing it.
+
 ## License
 
 [MIT](LICENSE). Auto Lyrics is not affiliated with or endorsed by Spotify.

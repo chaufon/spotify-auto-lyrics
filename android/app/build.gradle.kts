@@ -10,8 +10,9 @@ android {
         applicationId = "app.autolyrics"
         minSdk = 30
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        // Release builds pass the version from the git tag; local builds use these defaults.
+        versionCode = providers.gradleProperty("autolyrics.versionCode").orNull?.toInt() ?: 1
+        versionName = providers.gradleProperty("autolyrics.versionName").orNull ?: "1.0"
     }
 
     val keystore = providers.gradleProperty("autolyrics.keystore").orNull
