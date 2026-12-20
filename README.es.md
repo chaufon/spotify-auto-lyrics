@@ -68,7 +68,7 @@ Auto Lyrics se comparte directamente desde GitHub, no a través de Play Store. A
 
 **Permitir que esta app instale apps desconocidas.** Android solo instala apps desde Play Store hasta que permites que otra app lo haga. El permiso es por app: Chrome o Archivos para el APK, Obtainium para la opción A. Puedes quitarlo después en **Configuración → Apps → Acceso especial de apps → Instalar apps desconocidas**.
 
-**Play Protect: "Se recomienda analizar la app".** Play Protect nunca ha visto una app que no viene de Play Store. **Analizar app** envía el APK a Google para revisarlo; **Instalar sin analizar** lo deja en el teléfono. Las dos opciones funcionan. La huella o el PIN demuestran que fuiste tú, y no otra app, quien eligió.
+**Play Protect: "Se recomienda analizar la app".** Play Protect nunca ha visto una app que no viene de Play Store. **Analizar app** envía el APK a Google para revisarlo; **Instalar sin analizar** lo deja en el teléfono. Las dos opciones funcionan. El aviso vuelve a salir en cada actualización; respóndelo en unos minutos, o la instalación se vence y tienes que tocar **Actualizar** otra vez. La huella o el PIN demuestran que fuiste tú, y no otra app, quien eligió.
 
 **Play Protect: "Se bloqueó la app para proteger tu dispositivo".** Las apps de estafa usan servicios de accesibilidad para leer la pantalla y tocar por ti, así que Play Protect puede rechazar cualquier app así que venga de fuera de la tienda. Desactivar el análisis deja pasar la instalación; vuelve a activarlo justo después.
 

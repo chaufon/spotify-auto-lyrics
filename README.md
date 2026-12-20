@@ -68,7 +68,7 @@ Auto Lyrics is shared straight from GitHub, not through the Play Store. Android 
 
 **Allow this app to install unknown apps.** Android installs apps only from the Play Store until you allow another app to do it. The permission is per app: Chrome or Files for the APK, Obtainium for Option A. You can turn it off again in **Settings → Apps → Special app access → Install unknown apps**.
 
-**Play Protect: "App scan recommended".** Play Protect has never seen an app that doesn't come from the Play Store. **Scan app** sends the APK to Google to check it; **Install without scanning** keeps it on the phone. Either way works. The fingerprint or PIN proves that you, and not another app, made the choice.
+**Play Protect: "App scan recommended".** Play Protect has never seen an app that doesn't come from the Play Store. **Scan app** sends the APK to Google to check it; **Install without scanning** keeps it on the phone. Either way works. The prompt shows up again for each update; answer it within a few minutes, or the install times out and you tap **Update** again. The fingerprint or PIN proves that you, and not another app, made the choice.
 
 **Play Protect: "App blocked to protect your device".** Scam apps use accessibility services to read the screen and tap for you, so Play Protect can refuse any such app from outside the store. Turning the scan off lets the install through; turn it back on right after.
 
