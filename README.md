@@ -1,5 +1,7 @@
 # Spotify Auto Lyrics
 
+**English** · [Español](README.es.md)
+
 An Android app that opens Spotify's full-screen lyrics by itself every time the song changes. Leave Spotify on Now Playing and the lyrics follow the music.
 
 <a href="media/demo.mp4"><img src="media/demo-poster.jpg" width="240" alt="Demo: the song changes and the lyrics open by themselves"></a>
@@ -22,7 +24,7 @@ Auto Lyrics has no internet permission. Nothing leaves the phone.
 
 ## Install
 
-Pick one way. Obtainium is the easiest way to get updates.
+Pick one way. Obtainium is the easiest way to get updates. Some steps look unusual for an app; [Why these steps](#why-these-steps) explains each one.
 
 ### Option A: Obtainium (with updates)
 
@@ -60,6 +62,24 @@ Play Protect can stop the install with "App blocked to protect your device", bec
 
 The Auto Lyrics screen shows **Ready** when everything is set. If something is missing, it shows **Setup needed** with buttons that take you to the right settings page.
 
+## Why these steps
+
+Auto Lyrics is shared straight from GitHub, not through the Play Store. Android is careful with apps from outside the store, and even more with apps that use an accessibility service, so a few extra prompts show up.
+
+**Allow this app to install unknown apps.** Android installs apps only from the Play Store until you allow another app to do it. The permission is per app: Chrome or Files for the APK, Obtainium for Option A. You can turn it off again in **Settings → Apps → Special app access → Install unknown apps**.
+
+**Play Protect: "App scan recommended".** Play Protect has never seen an app that doesn't come from the Play Store. **Scan app** sends the APK to Google to check it; **Install without scanning** keeps it on the phone. Either way works. The fingerprint or PIN proves that you, and not another app, made the choice.
+
+**Play Protect: "App blocked to protect your device".** Scam apps use accessibility services to read the screen and tap for you, so Play Protect can refuse any such app from outside the store. Turning the scan off lets the install through; turn it back on right after.
+
+**Restricted setting.** On Android 13 and newer, Android greys out the accessibility switch for apps installed from outside an app store, so a scam app can't talk you into turning it on with one tap. **Allow restricted settings** tells Android you chose this app yourself. It is needed once.
+
+**The accessibility service.** It is the only way an Android app can tap a button inside another app. Auto Lyrics uses it to tap Spotify's lyrics button, and it listens to Spotify only: other apps' screens never reach it.
+
+**Device broadcast status.** Spotify tells other apps about song changes only when this is on, and it is off by default. Without it, Auto Lyrics doesn't know when the song changes.
+
+**Updates.** Every release is signed with the same key, so a new version installs over the old one and your settings stay. Android refuses an update signed with a different key.
+
 ## Use
 
 The switch at the top turns Auto Lyrics on or off. Below it, the screen shows when the last song info arrived from Spotify.
@@ -75,6 +95,8 @@ Options, under **When to open**:
 ## Banking apps
 
 Some banking apps refuse to open while an accessibility service from outside the Play Store is on. Turn Auto Lyrics off in **Settings → Accessibility** before you open the bank app, and turn it back on afterwards. The app can stay installed.
+
+Shortcut: in **Settings → Accessibility → Auto Lyrics**, turn on the shortcut. Then holding both volume keys for a few seconds turns Auto Lyrics on or off.
 
 ## Build from source
 
