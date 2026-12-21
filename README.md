@@ -11,7 +11,7 @@ An Android app that opens Spotify's full-screen lyrics by itself every time the 
 ## How it works
 
 1. Spotify announces each new song to other apps on the phone ("Device broadcast status").
-2. Auto Lyrics waits a moment, finds the lyrics button on Spotify's Now Playing screen and taps it, through an Android accessibility service.
+2. Auto Lyrics waits a moment, finds the lyrics button on Spotify's Now Playing screen and taps it, through an Android accessibility service. If the song has no lyrics, it scrolls Now Playing back up so the song title and artist show.
 
 It reads the lyrics button's label from Spotify's own texts, so it works in any language Spotify supports. It acts only on songs; ads and podcast episodes are ignored. Spotify updates can change their screens and stop the app from working until it gets an update.
 

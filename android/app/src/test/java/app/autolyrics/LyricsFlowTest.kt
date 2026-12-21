@@ -70,12 +70,35 @@ class LyricsFlowTest {
     }
 
     @Test
-    fun givesUpAfterThreeScrolls() = runTest {
+    fun givesUpAfterThreeScrollsAndScrollsBackUp() = runTest {
         val screen = FakeScreen(button = { LyricsButton.Missing })
         val result = LyricsFlow(screen, { "a" }).run("a")
         assertEquals(FlowResult.NO_LYRICS_BUTTON, result)
-        assertEquals(3, screen.scrolls)
+        assertEquals(List(3) { PageDirection.DOWN } + List(3) { PageDirection.UP }, screen.scrollDirections)
         assertEquals(0, screen.taps.size)
+    }
+
+    @Test
+    fun scrollsBackOnlyAsFarAsItWentDown() = runTest {
+        val screen = FakeScreen()
+        screen.button = {
+            if (screen.scrolls == 1) LyricsButton.PartlyVisible(PageDirection.UP) else LyricsButton.Missing
+        }
+        val result = LyricsFlow(screen, { "a" }).run("a")
+        assertEquals(FlowResult.NO_LYRICS_BUTTON, result)
+        assertEquals(
+            listOf(PageDirection.DOWN, PageDirection.UP, PageDirection.DOWN, PageDirection.UP),
+            screen.scrollDirections,
+        )
+    }
+
+    @Test
+    fun doesNotScrollBackAfterNowPlayingLeaves() = runTest {
+        val screen = FakeScreen(button = { LyricsButton.Missing })
+        screen.inFront = { screen.scrolls < 3 }
+        val result = LyricsFlow(screen, { "a" }).run("a")
+        assertEquals(FlowResult.NOT_IN_FRONT, result)
+        assertEquals(3, screen.scrolls)
     }
 
     @Test
