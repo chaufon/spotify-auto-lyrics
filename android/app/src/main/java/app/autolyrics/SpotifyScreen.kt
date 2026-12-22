@@ -14,5 +14,7 @@ interface SpotifyScreen {
     fun isNowPlayingInFront(): Boolean
     fun lyricsButton(): LyricsButton
     suspend fun scroll(direction: PageDirection)
+    /** Scrolls the page up by one screen without a gesture. Returns false at the top. */
+    suspend fun pageUp(): Boolean
     suspend fun tap(x: Float, y: Float)
 }

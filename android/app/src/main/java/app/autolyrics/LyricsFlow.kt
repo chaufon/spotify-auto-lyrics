@@ -4,6 +4,8 @@ import kotlinx.coroutines.delay
 
 const val WAIT_MS = 2_000L
 const val MAX_SCROLLS = 3
+/** Upper bound on page-up steps when going back to the top of Now Playing. */
+const val MAX_SCROLLS_BACK = 10
 
 enum class FlowResult { OPENED, NOT_IN_FRONT, SONG_CHANGED, NO_LYRICS_BUTTON, DISABLED }
 
@@ -11,7 +13,7 @@ enum class FlowResult { OPENED, NOT_IN_FRONT, SONG_CHANGED, NO_LYRICS_BUTTON, DI
  * Opens full-screen lyrics for one song: wait, scroll until the lyrics button is fully visible,
  * wait, tap. When the button is above the screen the page scrolls up; when it is below the
  * screen or missing, the page scrolls down. When the button stays out of view, the page scrolls
- * back up as far as it went down, so the song title and artist show again. Before the first step,
+ * back to the top, so the song title and artist show again. Before the first step,
  * after each wait and before every scroll it stops if the feature was switched off, another song
  * started, or Now Playing left the front.
  */
@@ -28,20 +30,16 @@ class LyricsFlow(
         checkStillValid(id)?.let { return it }
 
         var scrolls = 0
-        /** Scrolls down minus scrolls up: how far the page is below where it started. */
-        var depth = 0
         while (true) {
             val button = screen.lyricsButton()
             if (button is LyricsButton.Visible) break
             if (scrolls == MAX_SCROLLS) {
-                scrollBack(id, depth)?.let { return it }
+                scrollToTop(id)?.let { return it }
                 return FlowResult.NO_LYRICS_BUTTON
             }
             checkStillValid(id)?.let { return it }
-            val direction = (button as? LyricsButton.PartlyVisible)?.direction ?: PageDirection.DOWN
-            screen.scroll(direction)
+            screen.scroll((button as? LyricsButton.PartlyVisible)?.direction ?: PageDirection.DOWN)
             scrolls++
-            depth += if (direction == PageDirection.DOWN) 1 else -1
         }
 
         delay(waitMs)
@@ -53,14 +51,11 @@ class LyricsFlow(
         return FlowResult.OPENED
     }
 
-    /**
-     * Scrolls up [depth] times to bring the top of Now Playing back. It never scrolls further:
-     * at the top, a downward swipe can close Now Playing.
-     */
-    private suspend fun scrollBack(id: String, depth: Int): FlowResult? {
-        repeat(depth) {
+    /** Pages up until Now Playing is at its top. */
+    private suspend fun scrollToTop(id: String): FlowResult? {
+        repeat(MAX_SCROLLS_BACK) {
             checkStillValid(id)?.let { return it }
-            screen.scroll(PageDirection.UP)
+            if (!screen.pageUp()) return null
         }
         return null
     }

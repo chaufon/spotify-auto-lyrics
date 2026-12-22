@@ -26,6 +26,8 @@ private val NOW_PLAYING_MARKERS = listOf(SpotifyLabel.QUEUE_BUTTON, SpotifyLabel
 private const val SCROLL_MS = 400L
 private const val SCROLL_SETTLE_MS = 300L
 private const val TAP_MS = 50L
+/** The scroll view that holds the Now Playing page. */
+private const val NOW_PLAYING_SCROLL_ID = "com.spotify.music:id/scroll_container"
 
 /**
  * [SpotifyScreen] backed by the accessibility node tree and dispatched gestures. Elements are
@@ -104,6 +106,18 @@ class AccessibilityScreen(
         }
         perform(path, SCROLL_MS)
         delay(SCROLL_SETTLE_MS)
+    }
+
+    /**
+     * Pages up with the scroll view's own action. Unlike a downward swipe, it cannot close Now
+     * Playing at the top: it returns false there.
+     */
+    override suspend fun pageUp(): Boolean {
+        val root = spotifyRoot() ?: return false
+        val list = root.findAccessibilityNodeInfosByViewId(NOW_PLAYING_SCROLL_ID).firstOrNull() ?: return false
+        if (!list.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) return false
+        delay(SCROLL_SETTLE_MS)
+        return true
     }
 
     override suspend fun tap(x: Float, y: Float) {

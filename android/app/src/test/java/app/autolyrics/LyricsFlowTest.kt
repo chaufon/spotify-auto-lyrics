@@ -12,12 +12,21 @@ private class FakeScreen(
 ) : SpotifyScreen {
     val taps = mutableListOf<Pair<Float, Float>>()
     val scrollDirections = mutableListOf<PageDirection>()
+    /** Page-up steps left before the page reaches its top. */
+    var pagesAboveTop = 0
+    var pageUps = 0
     val scrolls get() = scrollDirections.size
 
     override fun isNowPlayingInFront(): Boolean = inFront()
     override fun lyricsButton(): LyricsButton = button()
     override suspend fun scroll(direction: PageDirection) {
         scrollDirections += direction
+    }
+    override suspend fun pageUp(): Boolean {
+        if (pagesAboveTop == 0) return false
+        pagesAboveTop--
+        pageUps++
+        return true
     }
     override suspend fun tap(x: Float, y: Float) {
         taps += x to y
@@ -70,35 +79,32 @@ class LyricsFlowTest {
     }
 
     @Test
-    fun givesUpAfterThreeScrollsAndScrollsBackUp() = runTest {
+    fun givesUpAfterThreeScrollsAndPagesBackToTheTop() = runTest {
         val screen = FakeScreen(button = { LyricsButton.Missing })
+        screen.pagesAboveTop = 2
         val result = LyricsFlow(screen, { "a" }).run("a")
         assertEquals(FlowResult.NO_LYRICS_BUTTON, result)
-        assertEquals(List(3) { PageDirection.DOWN } + List(3) { PageDirection.UP }, screen.scrollDirections)
+        assertEquals(List(3) { PageDirection.DOWN }, screen.scrollDirections)
+        assertEquals(2, screen.pageUps)
         assertEquals(0, screen.taps.size)
     }
 
     @Test
-    fun scrollsBackOnlyAsFarAsItWentDown() = runTest {
-        val screen = FakeScreen()
-        screen.button = {
-            if (screen.scrolls == 1) LyricsButton.PartlyVisible(PageDirection.UP) else LyricsButton.Missing
-        }
-        val result = LyricsFlow(screen, { "a" }).run("a")
-        assertEquals(FlowResult.NO_LYRICS_BUTTON, result)
-        assertEquals(
-            listOf(PageDirection.DOWN, PageDirection.UP, PageDirection.DOWN, PageDirection.UP),
-            screen.scrollDirections,
-        )
+    fun stopsPagingUpAfterTheLimit() = runTest {
+        val screen = FakeScreen(button = { LyricsButton.Missing })
+        screen.pagesAboveTop = 50
+        LyricsFlow(screen, { "a" }).run("a")
+        assertEquals(MAX_SCROLLS_BACK, screen.pageUps)
     }
 
     @Test
-    fun doesNotScrollBackAfterNowPlayingLeaves() = runTest {
+    fun doesNotPageUpAfterNowPlayingLeaves() = runTest {
         val screen = FakeScreen(button = { LyricsButton.Missing })
+        screen.pagesAboveTop = 3
         screen.inFront = { screen.scrolls < 3 }
         val result = LyricsFlow(screen, { "a" }).run("a")
         assertEquals(FlowResult.NOT_IN_FRONT, result)
-        assertEquals(3, screen.scrolls)
+        assertEquals(0, screen.pageUps)
     }
 
     @Test
