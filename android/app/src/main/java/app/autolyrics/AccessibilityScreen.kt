@@ -72,6 +72,35 @@ class AccessibilityScreen(
         }
     }
 
+    /** True when Spotify's full-screen lyrics are in front. */
+    fun isFullScreenLyricsInFront(): Boolean {
+        val root = spotifyRoot() ?: return false
+        return FULLSCREEN_LYRICS_MARKERS.all { find(root, it) != null }
+    }
+
+    /** True when the active window belongs to Spotify. */
+    fun isSpotifyInFront(): Boolean = spotifyRoot() != null
+
+    /** The seek bar's position in milliseconds, or null when there is no seek bar on screen. */
+    fun seekPositionMs(): Long? {
+        val root = spotifyRoot() ?: return null
+        val node = find(root, SpotifyLabel.SEEK_BAR) ?: return null
+        if (!node.refresh()) return null
+        val range = node.rangeInfo ?: return null
+        return range.current.toLong()
+    }
+
+    /** Taps the close button of full-screen lyrics. Returns false when the button is not on screen. */
+    suspend fun closeLyrics(): Boolean {
+        val root = spotifyRoot() ?: return false
+        val node = find(root, SpotifyLabel.LYRICS_CLOSE) ?: return false
+        if (!node.refresh()) return false
+        val bounds = Rect().also(node::getBoundsInScreen)
+        if (bounds.isEmpty) return false
+        tap(bounds.exactCenterX(), bounds.exactCenterY())
+        return true
+    }
+
     override fun lyricsButton(): LyricsButton {
         val root = spotifyRoot() ?: return LyricsButton.Missing
         val node = find(root, SpotifyLabel.LYRICS_BUTTON) ?: return LyricsButton.Missing

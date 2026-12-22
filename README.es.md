@@ -12,6 +12,7 @@ Una app de Android que abre sola la letra de Spotify en pantalla completa cada v
 
 1. Spotify avisa a las demás apps del teléfono cada vez que empieza una canción nueva ("Estado de transmisión del dispositivo").
 2. Auto Lyrics espera un momento, busca el botón de la letra en la pantalla de reproducción de Spotify y lo toca, mediante un servicio de accesibilidad de Android. Si la canción no tiene letra, vuelve a subir la pantalla de reproducción para que se vean el título y el artista.
+3. Cuando la misma canción vuelve a empezar (Anterior, adelantar o retroceder al inicio, o repetir) con la letra a pantalla completa abierta, Auto Lyrics la cierra y la vuelve a abrir, para que siga la canción desde el principio.
 
 Lee el nombre del botón de la letra desde los propios textos de Spotify, así que funciona en cualquier idioma que Spotify admita. Solo actúa con canciones; ignora los anuncios y los episodios de podcast. Una actualización de Spotify puede cambiar sus pantallas y hacer que la app deje de funcionar hasta que reciba una actualización.
 

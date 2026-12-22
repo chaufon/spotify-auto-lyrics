@@ -40,4 +40,19 @@ class TriggerRulesTest {
 
     @Test
     fun staysClosedWhileAFlowRuns() = assertFalse(nowPlaying(running = true))
+
+    @Test
+    fun restartWhenPositionJumpsBackToTheStart() = assertTrue(isRestart(previousMs = 95_000, currentMs = 1_000))
+
+    @Test
+    fun noRestartWithoutAnEarlierPosition() = assertFalse(isRestart(previousMs = null, currentMs = 1_000))
+
+    @Test
+    fun noRestartAtTheStartOfASong() = assertFalse(isRestart(previousMs = 2_000, currentMs = 1_000))
+
+    @Test
+    fun noRestartForASeekBackThatMissesTheStart() = assertFalse(isRestart(previousMs = 95_000, currentMs = 40_000))
+
+    @Test
+    fun noRestartWhilePlayingOn() = assertFalse(isRestart(previousMs = 95_000, currentMs = 96_000))
 }

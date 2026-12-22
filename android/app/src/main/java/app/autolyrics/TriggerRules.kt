@@ -21,3 +21,16 @@ fun hasBluetoothAudio(types: List<Int>): Boolean = types.any { it in BLUETOOTH_O
  */
 fun shouldOpenOnNowPlaying(option: Boolean, current: String?, done: String?, running: Boolean): Boolean =
     option && current != null && current != done && !running
+
+/** A song counts as restarted when it had played at least this long... */
+const val RESTART_FROM_MS = 5_000L
+/** ...and its position is now below this. */
+const val RESTART_TO_MS = 3_000L
+
+/**
+ * True when the seek position jumped from [previousMs] back to the start of the same song:
+ * Previous pressed mid-song, a seek to the start, or the song repeating. Spotify sends no
+ * broadcast for these.
+ */
+fun isRestart(previousMs: Long?, currentMs: Long): Boolean =
+    previousMs != null && previousMs >= RESTART_FROM_MS && currentMs < RESTART_TO_MS
